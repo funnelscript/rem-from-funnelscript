@@ -10,26 +10,30 @@ Use **REM** to document how an existing product behaves, rebuild the agreed beha
 
 ---
 
-## 1. One-Command Installation
+## 1. Installation
 
-Install REM, its browser automation drivers, agent skills, and MCP configuration with one command:
+### npm / Bun
 
 ```sh
-# Local installer
-./install.sh
+# Global install
+npm install -g @mamdouh-aboammar/rem
+# or with Bun
+bun add -g @mamdouh-aboammar/rem
 
-# Or via curl from GitHub
-curl -fsSL https://raw.githubusercontent.com/funnelscript/rem-from-funnelscript/main/install.sh | bash
+# Run ad-hoc without global install
+npx @mamdouh-aboammar/rem doctor
+bunx @mamdouh-aboammar/rem doctor
 ```
 
-Alternatively, try REM ad-hoc without global installation:
+### Go / Source Installer
 
 ```sh
-# Using Bun
-bunx @mamdouh-aboammar/rem doctor
+# Install Go binary directly
+go install github.com/funnelscript/rem-from-funnelscript/cmd/rem@latest
 
-# Using Node.js (npx)
-npx @mamdouh-aboammar/rem doctor
+# Or run the local/remote repository installer (binary + Playwright driver + agent skill)
+./install.sh
+# curl -fsSL https://raw.githubusercontent.com/funnelscript/rem-from-funnelscript/main/install.sh | bash
 ```
 
 ---
@@ -158,4 +162,18 @@ The official REM Skill enables coding agents to autonomously run clean-room reve
 ```sh
 # Validate skill across 7 static analysis gates using omni-skill
 bunx @mamdouh-aboammar/omni-skill validate skills/rem
+```
+
+---
+
+## 7. Build & Verify from Source
+
+```sh
+# Build Go binary + dist/driver/extract.js
+bun run build
+
+# Run static checks, race-enabled test suite, and smoke test
+go vet ./...
+go test -race -count=1 ./...
+bash smoke.sh ./rem
 ```

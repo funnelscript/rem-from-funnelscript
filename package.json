@@ -1,19 +1,46 @@
 {
   "name": "@mamdouh-aboammar/rem",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Unified Reverse Engineering & Clean-Room Software Reconstruction System",
   "bin": {
     "rem": "./bin/rem.js"
   },
   "main": "./bin/rem.js",
   "type": "module",
+  "files": [
+    "bin/",
+    "dist/",
+    "tools/",
+    "skills/",
+    "templates/",
+    "cmd/",
+    "internal/",
+    "go.mod",
+    "go.sum",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
   "scripts": {
-    "build": "make build",
+    "build": "make build && bun run build:js",
+    "build:js": "bun build tools/driver/extract.ts --outdir dist/driver --target node --external playwright",
+    "prepublishOnly": "bun run build:js",
     "test": "go test ./...",
     "extract": "bun run tools/driver/extract.ts",
     "mcp": "./rem mcp",
     "doctor": "./rem doctor",
     "setup": "./rem setup --yes"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/funnelscript/rem-from-funnelscript.git"
+  },
+  "homepage": "https://github.com/funnelscript/rem-from-funnelscript#readme",
+  "bugs": {
+    "url": "https://github.com/funnelscript/rem-from-funnelscript/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   },
   "keywords": [
     "reverse-engineering",

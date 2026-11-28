@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.1
+
+- Updated `golang.org/x/net` to `v0.63.0`.
+- Grouped `github/codeql-action` updates in `.github/dependabot.yml` and aligned CodeQL workflow actions to `4.39.4`.
+- Hardened `.gitignore` (`bun.lock`, `*.tgz`, `.npmrc`, `.eslintcache`, `.cache/`) and added explicit npm `files` allowlist and `dist/driver/extract.js` build script in `package.json`.
+- Updated `README.md` installation, npm usage, and build verification instructions.
+
 ## 0.2.0
 
 - Expanded native MCP server to 16 tools and 8 prompts (`kb_init`, `kb_extract`, `kb_check`, `kb_get_script`, `kb_build_report`, `kb_pack`, `kb_barriers`, `ledger_check`, `doctor`, and reverse engineering prompts).
